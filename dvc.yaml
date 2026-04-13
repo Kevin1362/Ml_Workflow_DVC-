@@ -1,0 +1,33 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - src/prepare.py
+    outs:
+      - data/processed
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed
+    params:
+      - epochs
+      - lr
+      - batch_size
+      - activation
+      - optimizer
+      - momentum
+    outs:
+      - model.pt
+    metrics:
+      - metrics.json
+
+  predict:
+    cmd: python src/predict.py
+    deps:
+      - src/predict.py
+      - model.pt
+      - data/processed
+    outs:
+      - predictions.json

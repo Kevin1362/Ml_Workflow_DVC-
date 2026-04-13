@@ -1,0 +1,6 @@
+epochs: 5
+lr: 0.001
+batch_size: 64
+activation: relu          # options: relu, leaky_relu, gelu
+optimizer: adam           # options: adam, sgd, sgd_momentum
+momentum: 0.9
